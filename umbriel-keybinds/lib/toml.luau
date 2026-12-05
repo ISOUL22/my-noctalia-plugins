@@ -69,7 +69,7 @@ local function parseBasicEscape(text, pos, line, out)
     out[#out + 1] = utf8.char(codepoint)
     return pos + digits + 1
   end
-  fail(text, line, pos, "invalid escape sequence")
+  return fail(text, line, pos, "invalid escape sequence")
 end
 
 local function parseString(text, pos, line)
@@ -144,7 +144,7 @@ local function parseString(text, pos, line)
       pos = pos + 1
     end
   end
-  fail(text, line, pos, "unterminated string")
+  return fail(text, line, pos, "unterminated string")
 end
 
 local function parseKey(text, pos, line)
@@ -221,7 +221,7 @@ parseValue = function(text, pos, line)
   if number ~= nil then
     return number, stop
   end
-  fail(text, line, pos, "invalid keybind value")
+  return fail(text, line, pos, "invalid keybind value")
 end
 
 -- Reads an array of strings. `text` may span several lines and hold comments.
